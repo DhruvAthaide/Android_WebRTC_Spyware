@@ -15,6 +15,8 @@ import androidx.core.content.ContextCompat;
 import androidx.preference.PreferenceManager;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 public class DataSyncWorker extends Worker {
     private static final String TAG = "DataSyncWorker";

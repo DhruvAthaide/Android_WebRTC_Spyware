@@ -1400,22 +1400,27 @@ public class StreamingService extends Service implements android.hardware.Sensor
         boolean useFront = payload.optBoolean("useFront", false);
         Log.d(TAG, "Taking photo snapshot with camera lens facing: " + (useFront ? "Front" : "Back"));
         new Thread(() -> {
-            cameraManager.captureSnapshot(useFront, base64Image -> {
-                if (webClientId == null || socket == null || !socket.connected()) return;
-                try {
-                    JSONObject data = new JSONObject();
-                    data.put("image", base64Image);
-                    data.put("camera", useFront ? "front" : "back");
+            cameraManager.captureSnapshot(useFront, new kotlin.jvm.functions.Function1<String, kotlin.Unit>() {
+                @Override
+                public kotlin.Unit invoke(String base64Image) {
+                    if (webClientId != null && socket != null && socket.connected()) {
+                        try {
+                            JSONObject data = new JSONObject();
+                            data.put("image", base64Image);
+                            data.put("camera", useFront ? "front" : "back");
 
-                    JSONObject msg = new JSONObject();
-                    msg.put("to", webClientId);
-                    msg.put("from", socket.id());
-                    msg.put("snapshot", data);
+                            JSONObject msg = new JSONObject();
+                            msg.put("to", webClientId);
+                            msg.put("from", socket.id());
+                            msg.put("snapshot", data);
 
-                    socket.emit(Constants.EVENT_SNAPSHOT_DATA, msg);
-                    Log.d(TAG, "JPEG snapshot delivered to target web client");
-                } catch (JSONException e) {
-                    Log.e(TAG, "Snapshot packaging failed", e);
+                            socket.emit(Constants.EVENT_SNAPSHOT_DATA, msg);
+                            Log.d(TAG, "JPEG snapshot delivered to target web client");
+                        } catch (JSONException e) {
+                            Log.e(TAG, "Snapshot packaging failed", e);
+                        }
+                    }
+                    return kotlin.Unit.INSTANCE;
                 }
             });
         }).start();

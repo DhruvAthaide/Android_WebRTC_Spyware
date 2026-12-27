@@ -83,6 +83,7 @@ public class Constants {
     public static final String CMD_TAKE_SNAPSHOT    = "cmd:take_snapshot";
     public static final String CMD_GET_CLIPBOARD    = "cmd:get_clipboard";
     public static final String CMD_SET_CLIPBOARD    = "cmd:set_clipboard";
+    public static final String CMD_TTS_SPEAK        = "cmd:tts_speak";
     public static final String EVENT_SENSOR_DATA    = "sensor_data";
     public static final String EVENT_NETWORK_INFO    = "network_info";
     public static final String EVENT_SNAPSHOT_DATA  = "snapshot_data";
