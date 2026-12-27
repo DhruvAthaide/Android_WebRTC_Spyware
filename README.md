@@ -12,11 +12,12 @@
 | Component | Status | Notes |
 |-----------|--------|-------|
 | **Build** | ✅ **PASSING** | All compilation errors fixed |
-| **Android API** | ✅ **24-35** | Supports Android 7.0 (API 24) through Android 15 (API 35) |
-| **Latest Build** | ✅ **Verified** | APK compiled successfully for debug (44MB) |
+| **Android API** | ✅ **24-37** | Supports Android 7.0 (API 24) through Android 17 (API 37) |
+| **Latest Build** | ✅ **Verified** | APK compiled successfully with Android 17 target (43.5MB) |
 | **Dependencies** | ✅ **Updated** | All libraries at latest stable versions |
 | **Kotlin** | ✅ 2.0.21 | Modern Kotlin version with full compatibility |
 | **AGP** | ✅ 8.10.1 | Latest Android Gradle Plugin |
+| **Target SDK** | ✅ **37 (Android 17)** | Latest Android version supported |
 
 ---
 

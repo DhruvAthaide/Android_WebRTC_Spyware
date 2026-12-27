@@ -6,12 +6,12 @@ plugins {
 
 android {
     namespace = "com.example.wallpaperapplication"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.example.wallpaperapplication"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
 
